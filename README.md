@@ -1,44 +1,25 @@
 # MySQL Proxmox LXC Installer
 
-Standalone installer for Oracle MySQL 8.4 LTS on Ubuntu 24.04 in an unprivileged Proxmox LXC container. Inspired by Proxmox Community Scripts.
+Oracle MySQL 8.4 LTS using the upstream Community Scripts container builder.
 
-## Quick start
+## Installation
 
-Review [install.sh](install.sh) before running the following command as root on the Proxmox host:
+Run on the Proxmox host as root:
 
 ```bash
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/zakos/MySQL-Proxmox-LXC-installer-script/main/install.sh)"
+var_os='debian' bash -c "$(curl -fsSL https://raw.githubusercontent.com/zakos/MySQL-Proxmox-LXC-installer-script/main/ct/mysql.sh)"
 ```
 
-## Features and defaults
+Defaults: Debian 13, 2 CPU cores, 2048 MB RAM, 16 GB disk, unprivileged container. The upstream builder provides default and advanced settings, storage and network configuration, and progress reporting.
 
-- Default and advanced installation modes
-- Automatic container ID and selectable storage
-- 2 CPU cores, 2048 MB RAM, 512 MB swap, 16 GB disk
-- DHCP on vmbr0, automatic startup
-- Native MySQL packages, no Docker
-- Daily compressed logical backups at 03:00, pruning files older than seven days
-- Local-only database access
+## Access and updates
 
-## Management
+Use `pct enter CTID` followed by `mysql`. Database access is local only. Use the container's `update` command for package upgrades. Back up your databases before updating.
 
-Enter the container with `pct enter CTID` as root.
+## Status
 
-| Command | Purpose |
-| --- | --- |
-| mysqlctl status | Service status and version |
-| mysqlctl doctor | Health and disk checks |
-| mysqlctl backup | Create logical backup |
-| mysqlctl restore FILE | Restore a gzip-compressed SQL backup |
-| mysqlctl update | Back up and upgrade server/client packages |
-| mysqlctl logs | Recent service logs |
-
-Backups are stored in /var/backups/mysql. Keep independent off-host backups and test recovery. Restore can overwrite data and requires confirmation.
-
-## Requirements and limitations
-
-A Proxmox host with Internet access, working DNS, DHCP and suitable container/template storage. This is a development version. Live installation, Oracle repository signing-key validity and recovery have not been verified. LAN access and phpMyAdmin are planned, not implemented. Failed containers are retained for diagnosis. Do not disable package signature verification.
+Development version, not yet tested on a live Proxmox host. Uses the Oracle 2025 release key over HTTPS and mandatory APT signature verification. No MariaDB fallback. Remote access, phpMyAdmin and automated backups are not included in this revision. The installer depends on the live upstream Community Scripts core.
 
 ## Credits
 
-Inspired by [Proxmox Community Scripts](https://github.com/community-scripts/ProxmoxVE), tteck and MickLesk.
+Based on [Community Scripts](https://github.com/community-scripts/ProxmoxVE) by tteck and contributors, MIT licensed.
